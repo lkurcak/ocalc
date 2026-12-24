@@ -11,6 +11,15 @@ let test_parse_and_eval input expected =
     failed := true;
     Printf.printf "✗ %s: expected %d, got %d\n" input expected result)
 
+(* Not through test_parse_and_eval, which would print it. *)
+let test_long_sum n =
+  let sum = String.concat " + " (List.init n (fun _ -> "1")) in
+  let result = eval (Parser.parse_expr sum) in
+  if result = n then Printf.printf "✓ 1 + 1 + …, %d of them\n" n
+  else (
+    failed := true;
+    Printf.printf "✗ 1 + 1 + …, %d of them: got %d\n" n result)
+
 let () =
   (* Basic operations *)
   test_parse_and_eval "2 + 3" 5;
@@ -58,5 +67,31 @@ let () =
   test_parse_and_eval "2 + 10 / 5 * 3" 8;
   test_parse_and_eval "16 / 8 * 4 / 2" 4;
   test_parse_and_eval "3 + 4 * 2 / (1 + 1)" 7;
+
+  (* Unary minus *)
+  test_parse_and_eval "-3 + 1" (-2);
+  test_parse_and_eval "2 - -3" 5;
+  test_parse_and_eval "2 * -3" (-6);
+  test_parse_and_eval "-2 * 3" (-6);
+  test_parse_and_eval "-7 / 2" (-3);
+  test_parse_and_eval "-(2 + 3) * 4" (-20);
+  test_parse_and_eval "--3" 3;
+  test_parse_and_eval "-(-3)" 3;
+
+  (* As big and as small as a number gets *)
+  test_parse_and_eval "4611686018427387903" max_int;
+  test_parse_and_eval "-4611686018427387904" min_int;
+  test_parse_and_eval "4611686018427387902 + 1" max_int;
+  test_parse_and_eval "-4611686018427387903 - 1" min_int;
+  test_parse_and_eval "4611686018427387903 + -4611686018427387904" (-1);
+  test_parse_and_eval "-1 - -4611686018427387904" max_int;
+  test_parse_and_eval "2305843009213693952 * -2" min_int;
+  test_parse_and_eval "-2 * 2305843009213693952" min_int;
+  test_parse_and_eval "-4611686018427387904 * 1" min_int;
+  test_parse_and_eval "-4611686018427387904 / 1" min_int;
+  test_parse_and_eval "0 * -4611686018427387904" 0;
+
+  (* Long, so that reading a token can't take longer the further on it is *)
+  test_long_sum 200_000;
 
   if !failed then exit 1

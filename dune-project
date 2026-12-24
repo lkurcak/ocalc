@@ -17,7 +17,7 @@
 
 (package
  (name ocalc)
- (version 0.1.1)
+ (version 0.1.2)
  (synopsis "Simple calculator implemented in OCaml")
  (description "Simple calculator implemented in OCaml")
  (depends ocaml)

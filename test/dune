@@ -1,3 +1,8 @@
 (test
  (name test_ocalc)
  (libraries ocalc))
+
+; What the program itself prints and exits with, in cli.t.
+
+(cram
+ (deps %{bin:ocalc}))

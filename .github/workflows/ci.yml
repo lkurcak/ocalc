@@ -18,12 +18,23 @@ jobs:
       uses: ocaml/setup-ocaml@v3
       with:
         ocaml-compiler: 5.2.x
+        dune-cache: true
     
     - name: Install dependencies
       run: opam install . --deps-only --with-test
     
+    # The version in .ocamlformat: with another, it refuses to run.
+    - name: Install ocamlformat
+      run: opam install ocamlformat.0.30.0
+    
     - name: Build
       run: opam exec -- dune build
+    
+    - name: Check that what dune writes is committed
+      run: git diff --exit-code
+    
+    - name: Check formatting
+      run: opam exec -- dune build @fmt
     
     - name: Run tests
       run: opam exec -- dune test

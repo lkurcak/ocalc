@@ -1,4 +1,16 @@
-type token = INT of int | PLUS | MINUS | TIMES | DIV | LPAREN | RPAREN
+(* An INT is its digits, as they were written: whether they fit in an int can
+   depend on the minus before them. *)
+type token = INT of string | PLUS | MINUS | TIMES | DIV | LPAREN | RPAREN
+
+let show token =
+  match token with
+  | INT digits -> digits
+  | PLUS -> "+"
+  | MINUS -> "-"
+  | TIMES -> "*"
+  | DIV -> "/"
+  | LPAREN -> "("
+  | RPAREN -> ")"
 
 let tokenize str =
   let len = String.length str in
@@ -20,9 +32,7 @@ let tokenize str =
           while !j < len && str.[!j] >= '0' && str.[!j] <= '9' do
             incr j
           done;
-          let num_str = String.sub str i (!j - i) in
-          let num = int_of_string num_str in
-          loop !j (INT num :: acc)
+          loop !j (INT (String.sub str i (!j - i)) :: acc)
       | _ -> failwith (Printf.sprintf "Unknown char: %c" c)
   in
   loop 0 []

@@ -30,3 +30,9 @@ default branch, so it has to be true there.
 - On "go", read `BACKLOG.md` and continue with the first item under Now that you can do:
   not the owner's, and not one still waiting for its date. Tell the owner which of theirs
   are waiting.
+
+## Decisions
+
+- ocalc stays, finished: its answers right, its tests able to fail, and released as 0.1.2, with
+  its own release workflow, its formula in homebrew-tap and its entry in forge-config kept up
+  (2026-12-24).

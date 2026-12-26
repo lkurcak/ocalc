@@ -7,9 +7,9 @@
 
 ## Later
 
-- Two wrong answers get past the tests: all of them pass with `10 / -1` made an error, and with no
-  number able to start with a 9. Add a case for each to `test/test_ocalc.ml`, and to `cli.t` an
-  error that finds a `+` and one that finds a `/`, whose names in errors nothing checks.
+- Three wrong answers get past the tests: `10 / -1`, `9 + 1` and `-(2305843009213693952) * 2` can
+  each be made an error, and all of them pass. Add the three to `test/test_ocalc.ml`, and to `cli.t`
+  `2 * + 3` and `2 + / 3`, as nothing checks what errors call a `+` or a `/`.
 - An answer that can't be written is lost without a word: `ocalc 1 > /dev/full` prints nothing and
   exits 0, as OCaml ignores what goes wrong when it writes stdout out at the end. Write each line
   out as it's worked out (`%!`), which also puts the errors below in order, and make a failed write

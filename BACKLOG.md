@@ -2,9 +2,6 @@
 
 ## Now
 
-1. Light: release 0.1.2, which `dune-project` already says: push the `v0.1.2` tag, then see that
-   `brew install lkurcak/tap/ocalc` has it.
-
 ## Later
 
 - Three wrong answers get past the tests: `10 / -1`, `9 + 1` and `-(2305843009213693952) * 2` can
@@ -21,6 +18,7 @@
 
 ## Done
 
+- 0.1.2 is released, since 24 Dec, and `brew install lkurcak/tap/ocalc` has it.
 - A review of ocalc, its second: three findings, all under Later.
 - The README says how to install ocalc and what it takes.
 - A number or an answer that doesn't fit is an error, and there's a unary minus: `-3 + 1` is -2.

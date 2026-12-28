@@ -32,6 +32,8 @@ let () =
   test_parse_and_eval "10 / 3" 3;
   test_parse_and_eval "10 / 2" 5;
   test_parse_and_eval "10 / 1" 10;
+  test_parse_and_eval "10 / -1" (-10);
+  test_parse_and_eval "9 + 1" 10;
 
   (* Left associativity tests *)
   test_parse_and_eval "4 / 2 / 2" 1;
@@ -87,6 +89,8 @@ let () =
   test_parse_and_eval "-1 - -4611686018427387904" max_int;
   test_parse_and_eval "2305843009213693952 * -2" min_int;
   test_parse_and_eval "-2 * 2305843009213693952" min_int;
+  (* Fits only with the minus applied before the * 2. *)
+  test_parse_and_eval "-(2305843009213693952) * 2" min_int;
   test_parse_and_eval "-4611686018427387904 * 1" min_int;
   test_parse_and_eval "-4611686018427387904 / 1" min_int;
   test_parse_and_eval "0 * -4611686018427387904" 0;

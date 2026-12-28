@@ -2,9 +2,6 @@
 
 ## Now
 
-1. Three wrong answers get past the tests: `10 / -1`, `9 + 1` and `-(2305843009213693952) * 2` can
-   each be made an error, and all of them pass. Add the three to `test/test_ocalc.ml`, and to `cli.t`
-   `2 * + 3` and `2 + / 3`, as nothing checks what errors call a `+` or a `/`.
 1. An answer that can't be written is lost without a word: `ocalc 1 > /dev/full` prints nothing and
    exits 0, as OCaml ignores what goes wrong when it writes stdout out at the end. Write each line
    out as it's worked out (`%!`), which also puts the errors below in order, and make a failed write
@@ -20,6 +17,8 @@
 
 ## Done
 
+- The tests catch the three wrong answers that got past them (`10 / -1`, `9 + 1` and
+  `-(2305843009213693952) * 2`), and check what errors call a `+` and a `/`.
 - 0.1.2 is released, since 24 Dec, and `brew install lkurcak/tap/ocalc` has it.
 - A review of ocalc, its second: three findings, all under Later.
 - The README says how to install ocalc and what it takes.

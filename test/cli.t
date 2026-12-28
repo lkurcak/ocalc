@@ -46,6 +46,12 @@ What can be wrong with an expression:
   $ ocalc '* 2'
   Error: Expected a number, found *
   [1]
+  $ ocalc '2 * + 3'
+  Error: Expected a number, found +
+  [1]
+  $ ocalc '2 + / 3'
+  Error: Expected a number, found /
+  [1]
   $ ocalc '()'
   Error: Expected a number, found )
   [1]

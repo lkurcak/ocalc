@@ -33,9 +33,10 @@ default branch, so it has to be true there.
 
 ## Decisions
 
-- ocalc stays, finished: its answers right, its tests able to fail, and released as 0.1.2, with
-  its own release workflow, its formula in homebrew-tap and its entry in forge-config kept up
-  (2026-12-24).
+- ocalc stays, finished: its answers right, its tests able to fail, and released, with its own
+  release workflow, its formula in homebrew-tap and its entry in forge-config kept up (2026-12-24).
+- The fixes made since 0.1.2 are released as 0.1.3, as 0.1.2 can lose an answer without a word
+  (2026-12-28).
 - The runner on the server finished the four items it had left, and ocalc is off its `go` list, in
   almanac's `projects.toml`, so that nothing goes on looking for work in what's finished
   (2026-12-28).

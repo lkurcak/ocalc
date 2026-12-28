@@ -2,7 +2,8 @@
 
 ## Now
 
-1. Owner: [Release the last fixes as 0.1.3?](backlog/release-0.1.3.md) The Decisions say 0.1.2.
+1. Release 0.1.3, which `dune-project` already says: merge #9, try the release workflow with a run
+   that publishes nothing, push the `v0.1.3` tag, and see the formula in homebrew-tap through.
 
 ## Later
 

@@ -20,6 +20,8 @@
  (version 0.1.2)
  (synopsis "Simple calculator implemented in OCaml")
  (description "Simple calculator implemented in OCaml")
- (depends ocaml)
+ (depends
+  (ocaml
+   (>= 4.14)))
  (tags
   ("calculator" "checking out ocaml")))

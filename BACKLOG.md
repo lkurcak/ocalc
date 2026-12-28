@@ -2,21 +2,16 @@
 
 ## Now
 
-1. An answer that can't be written is lost without a word: `ocalc 1 > /dev/full` prints nothing and
-   exits 0, as OCaml ignores what goes wrong when it writes stdout out at the end. Write each line
-   out as it's worked out (`%!`), which also puts the errors below in order, and make a failed write
-   an error with exit code 1.
-1. Light: the README offers Linux binaries without saying what they run on. They need glibc 2.38 or
-   later, which Debian 12 and Ubuntu 22.04 don't have. Say so under Installing.
-1. Two errors that read badly: `ocalc '1 + 1' '1 / 0'` prints the error before the 2, as stdout is
-   only written out at the end, and `ocalc '2 × 3'` prints one byte of the `×`, which isn't text.
-1. Light: take ocalc off the runner's `go` list, in almanac's `projects.toml`: the owner put it there
-   for the items above alone, and said it comes off once they're done (Decisions, in `CLAUDE.md`).
+1. Owner: [Release the last fixes as 0.1.3?](backlog/release-0.1.3.md) The Decisions say 0.1.2.
 
 ## Later
 
 ## Done
 
+- ocalc is off the runner's `go` list, in almanac's `projects.toml`, as what it had left is done.
+- An answer that can't be written is an error with exit code 1, and so is an expression that can't be
+  read. An error comes after the answers before it, and names a character like `×` whole.
+- The README says that the Linux binaries need glibc 2.38 or later.
 - The tests catch the three wrong answers that got past them (`10 / -1`, `9 + 1` and
   `-(2305843009213693952) * 2`), and check what errors call a `+` and a `/`.
 - 0.1.2 is released, since 24 Dec, and `brew install lkurcak/tap/ocalc` has it.
@@ -29,4 +24,3 @@
   checks both.
 - The tests can fail: a wrong answer exits 1, and `test/cli.t` runs ocalc itself, for its
   arguments, its exit codes and every error.
-- A review of ocalc: six findings, five under Later and one for the owner under Now.

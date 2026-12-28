@@ -12,6 +12,16 @@ let show token =
   | LPAREN -> "("
   | RPAREN -> ")"
 
+(* The character that starts at i, whole: in UTF-8, one can take several bytes.
+   A byte that isn't text, or a control character, which wouldn't show, is
+   given by its number. *)
+let char_at str i =
+  let char = String.get_utf_8_uchar str i in
+  let c = str.[i] in
+  if Uchar.utf_decode_is_valid char && c >= ' ' then
+    String.sub str i (Uchar.utf_decode_length char)
+  else Printf.sprintf "\\x%02x" (Char.code c)
+
 let tokenize str =
   let len = String.length str in
   let rec loop i acc =
@@ -33,6 +43,6 @@ let tokenize str =
             incr j
           done;
           loop !j (INT (String.sub str i (!j - i)) :: acc)
-      | _ -> failwith (Printf.sprintf "Unknown char: %c" c)
+      | _ -> failwith ("Unknown char: " ^ char_at str i)
   in
   loop 0 []

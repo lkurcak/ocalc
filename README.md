@@ -35,6 +35,8 @@ brew install lkurcak/tap/ocalc
 
 Or take the binary from [the latest release](https://github.com/lkurcak/ocalc/releases/latest):
 there's one for macOS on Apple silicon, Linux on x86-64 and arm64, and Windows on x86-64.
+The Linux ones need glibc 2.38 or later, which Debian 13 and Ubuntu 24.04 have, and Debian 12
+and Ubuntu 22.04 don't: there, build ocalc from source, as below.
 
 ## Building (for development purposes)
 
